@@ -3,9 +3,9 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Chiikawa World</title>
+        <title>Usagi API</title>
 
-        <link rel="icon" type="image/x-icon" href="Assets/Visuals/Icons/Chiikawa.png">
+        <link rel="icon" type="image/x-icon" href="Assets/Visuals/Icons/UsagiAPI.png">
 
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.12.0/styles/atom-one-dark.min.css" />
@@ -29,7 +29,7 @@
                 </button>
             </div>
 
-            <!-- Center: Addons dropdown (add more addons here AND in DOCS in script.js) -->
+            <!-- Center: Addons dropdown (add more addons here AND in DOCS in docs.js) -->
             <div class="nav-center">
                 <div class="addons-wrap">
                     <button class="NavAddonsBtn" id="addonsBtn" type="button"
@@ -121,6 +121,7 @@ local UsagiAPI = require(ReplicatedStorage:WaitForChild("UsagiAPI")).init()
                         <button class="TopicBtn" type="button" data-page="tags">Tags</button>
                         <button class="TopicBtn" type="button" data-page="signal">Signal</button>
                         <button class="TopicBtn" type="button" data-page="instances">Instances</button>
+                        <button class="TopicBtn" type="button" data-page="network" id="TopicNetwork">Network</button>
                         <button class="TopicBtn" type="button" data-page="others" id="TopicOthers">Others</button>
                     </div>
                 </section>

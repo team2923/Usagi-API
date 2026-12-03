@@ -776,14 +776,145 @@ PartInstance:SetProperties({Parent = workspace, Position = Vector3.new(0, 10, 0)
   },
 
   // =====================================================================
-  // OTHERS (everything that isn't in the pages above, plus Network)
+  // NETWORK
+  // =====================================================================
+  network: {
+    back: "learn",
+    title: L("Network", "Réseau"),
+    intro: L(
+      "Networks are a wrapper around RemoteEvents to send data between the server and the clients. Create one on the server first, then use it on both sides.",
+      "Les réseaux sont une enveloppe autour des RemoteEvents pour envoyer des données entre le serveur et les clients. Créez-en un d'abord côté serveur, puis utilisez-le des deux côtés."
+    ),
+    sections: [
+      {
+        id: "net-new",
+        nav: "Network.new",
+        h: L("Create a network", "Créer un réseau"),
+        sig: "UsagiAPI.Network.new(name, ClassName)",
+        p: L(
+          "Creates a new Network object (on the server). On the client it waits for the remote the server created (up to 10 seconds), so create it on the server first. If the network already exists, the existing one is returned.",
+          "Crée un nouvel objet Network (côté serveur). Côté client, il attend le remote créé par le serveur (jusqu'à 10 secondes), donc créez-le d'abord côté serveur. Si le réseau existe déjà, le réseau existant est retourné."
+        ),
+        params: [
+          P("name", "string", "The network's name. 'Network' is reserved.", "Le nom du réseau. 'Network' est réservé."),
+          P("ClassName", "string?", "'RemoteEvent' (default) or 'UnreliableRemoteEvent'.", "'RemoteEvent' (par défaut) ou 'UnreliableRemoteEvent'."),
+        ],
+        returns: R("NetworkAPI", "The network.", "Le réseau."),
+        code: `local Network = UsagiAPI.Network.new("NetworkName")`,
+      },
+      {
+        id: "net-getbyname",
+        nav: "Network.GetByName",
+        h: L("Get a network by name", "Obtenir un réseau par son nom"),
+        sig: "UsagiAPI.Network.GetByName(name)",
+        p: L(
+          "Gets a Network object by its name.",
+          "Obtient un objet Network par son nom."
+        ),
+        params: [P("name", "string", "The network's name.", "Le nom du réseau.")],
+        returns: R("NetworkAPI", "The network.", "Le réseau."),
+        code: `local Network2 = UsagiAPI.Network.GetByName("NetworkName")`,
+      },
+      {
+        id: "net-fireserver",
+        nav: "FireServer",
+        h: L("Fire the server", "Envoyer au serveur"),
+        sig: "Network:FireServer(...)",
+        p: L(
+          "Fires the server with any arguments you want. Works only on the client.",
+          "Envoie les arguments de votre choix au serveur. Fonctionne uniquement côté client."
+        ),
+        params: [P("...", "any", "Arguments to send.", "Arguments à envoyer.")],
+        code: `local Network = UsagiAPI.Network.new("NetworkName")
+Network:FireServer("I'm cool yeah")`,
+      },
+      {
+        id: "net-fireclient",
+        nav: "FireClient",
+        h: L("Fire a player", "Envoyer à un joueur"),
+        sig: "Network:FireClient(player, ...)",
+        p: L(
+          "Fires a specific player with any arguments you want. Works on the client and the server (a client goes through the server).",
+          "Envoie les arguments de votre choix à un joueur précis. Fonctionne côté client et côté serveur (un client passe par le serveur)."
+        ),
+        params: [
+          P("player", "Player", "The player to fire.", "Le joueur à qui envoyer."),
+          P("...", "any", "Arguments to send.", "Arguments à envoyer."),
+        ],
+        code: `local Network = UsagiAPI.Network.new("NetworkName")
+Network:FireClient(somePlayer, "Blue") -- arg1 is "Blue"`,
+      },
+      {
+        id: "net-fireallclients",
+        nav: "FireAllClients",
+        h: L("Fire all players", "Envoyer à tous les joueurs"),
+        sig: "Network:FireAllClients(...)",
+        p: L(
+          "Fires all clients with any arguments you want. Works on the client and the server.",
+          "Envoie les arguments de votre choix à tous les clients. Fonctionne côté client et côté serveur."
+        ),
+        params: [P("...", "any", "Arguments to send.", "Arguments à envoyer.")],
+        code: `local Network = UsagiAPI.Network.new("NetworkName")
+Network:FireAllClients("hmm")`,
+      },
+      {
+        id: "net-fireotherclients",
+        nav: "FireOtherClients",
+        h: L("Fire every player except one", "Envoyer à tous sauf un joueur"),
+        sig: "Network:FireOtherClients(...)",
+        p: L(
+          "Fires every client except one. On the client, it fires everyone except you. On the server, the first argument is the player to skip.",
+          "Envoie à tous les clients sauf un. Côté client, cela envoie à tout le monde sauf vous. Côté serveur, le premier argument est le joueur à ignorer."
+        ),
+        params: [P("...", "any", "Arguments to send (on the server, the first one is the player to skip).", "Arguments à envoyer (côté serveur, le premier est le joueur à ignorer).")],
+        code: `Network:FireOtherClients("hi everyone else") -- client
+Network:FireOtherClients(playerToSkip, "hi") -- server`,
+      },
+      {
+        id: "net-assign",
+        nav: "Assign",
+        h: L("Listen to the network", "Écouter le réseau"),
+        sig: "Network:Assign(func)",
+        p: L(
+          "Assigns a function to the network: it runs on <code>OnServerEvent</code> on the server (the first argument is the player) and on <code>OnClientEvent</code> on the client.",
+          "Assigne une fonction au réseau : elle s'exécute sur <code>OnServerEvent</code> côté serveur (le premier argument est le joueur) et sur <code>OnClientEvent</code> côté client."
+        ),
+        params: [P("func", "(...any) -> ()", "The function to run when the network is fired.", "La fonction à exécuter quand le réseau est déclenché.")],
+        returns: R("RBXScriptConnection", "The connection.", "La connexion."),
+        code: `local Network = UsagiAPI.Network.new("NetworkName")
+local connection = Network:Assign(function(TypeVFX)
+	if TypeVFX == "Emission" then
+		--
+	end
+end)`,
+      },
+      {
+        id: "net-relay",
+        nav: "AllowClientRelay",
+        h: L("Allow client relay", "Autoriser le relais client"),
+        sig: "UsagiAPI.Network.AllowClientRelay = false",
+        p: L(
+          "On the server, set this to false to stop clients from using <code>FireClient</code>, <code>FireAllClients</code> and <code>FireOtherClients</code>. It's true by default.",
+          "Côté serveur, mettez ceci à false pour empêcher les clients d'utiliser <code>FireClient</code>, <code>FireAllClients</code> et <code>FireOtherClients</code>. C'est vrai par défaut."
+        ),
+        note: L(
+          "Any client can use those functions, so only leave this on if your listeners check what they receive.",
+          "N'importe quel client peut utiliser ces fonctions, ne laissez donc ceci activé que si vos listeners vérifient ce qu'ils reçoivent."
+        ),
+        code: `UsagiAPI.Network.AllowClientRelay = false -- server`,
+      },
+    ],
+  },
+
+  // =====================================================================
+  // OTHERS (everything that isn't in the pages above)
   // =====================================================================
   others: {
     back: "learn",
     title: L("Others", "Autres"),
     intro: L(
-      "Everything else in the API: JSON, finding instances, properties, packages, math, client helpers and networking.",
-      "Tout le reste de l'API : JSON, recherche d'instances, propriétés, packages, maths, outils côté client et réseau."
+      "Everything else in the API: JSON, finding instances, properties, packages, math and client helpers.",
+      "Tout le reste de l'API : JSON, recherche d'instances, propriétés, packages, maths et outils côté client."
     ),
     sections: [
       // ---------- Getting started ----------
@@ -1083,126 +1214,6 @@ local position = UsagiAPI.BezierCurve("Quadratic", {p0, p1, p2}, 0.5)`,
         code: `-- Works only on client btw
 UsagiAPI.coreCall("SetCore", "ResetButtonCallback", false)
 UsagiAPI.coreCall("SetCoreGuiEnabled", Enum.CoreGuiType.Chat, false) -- These are just examples, you can enable/disable more GUI stuff.`,
-      },
-
-      // ---------- Network ----------
-      {
-        id: "net-new",
-        group: L("Network", "Réseau"),
-        nav: "Network.new",
-        h: L("Create a network", "Créer un réseau"),
-        sig: "UsagiAPI.Network.new(name, ClassName)",
-        p: L(
-          "Creates a new Network object (on the server). On the client it waits for the remote the server created (up to 10 seconds), so create it on the server first. If the network already exists, the existing one is returned.",
-          "Crée un nouvel objet Network (côté serveur). Côté client, il attend le remote créé par le serveur (jusqu'à 10 secondes), donc créez-le d'abord côté serveur. Si le réseau existe déjà, le réseau existant est retourné."
-        ),
-        params: [
-          P("name", "string", "The network's name. 'Network' is reserved.", "Le nom du réseau. 'Network' est réservé."),
-          P("ClassName", "string?", "'RemoteEvent' (default) or 'UnreliableRemoteEvent'.", "'RemoteEvent' (par défaut) ou 'UnreliableRemoteEvent'."),
-        ],
-        returns: R("NetworkAPI", "The network.", "Le réseau."),
-        code: `local Network = UsagiAPI.Network.new("NetworkName")`,
-      },
-      {
-        id: "net-getbyname",
-        nav: "Network.GetByName",
-        h: L("Get a network by name", "Obtenir un réseau par son nom"),
-        sig: "UsagiAPI.Network.GetByName(name)",
-        p: L(
-          "Gets a Network object by its name.",
-          "Obtient un objet Network par son nom."
-        ),
-        params: [P("name", "string", "The network's name.", "Le nom du réseau.")],
-        returns: R("NetworkAPI", "The network.", "Le réseau."),
-        code: `local Network2 = UsagiAPI.Network.GetByName("NetworkName")`,
-      },
-      {
-        id: "net-fireserver",
-        nav: "FireServer",
-        h: L("Fire the server", "Envoyer au serveur"),
-        sig: "Network:FireServer(...)",
-        p: L(
-          "Fires the server with any arguments you want. Works only on the client.",
-          "Envoie les arguments de votre choix au serveur. Fonctionne uniquement côté client."
-        ),
-        params: [P("...", "any", "Arguments to send.", "Arguments à envoyer.")],
-        code: `local Network = UsagiAPI.Network.new("NetworkName")
-Network:FireServer("I'm cool yeah")`,
-      },
-      {
-        id: "net-fireclient",
-        nav: "FireClient",
-        h: L("Fire a player", "Envoyer à un joueur"),
-        sig: "Network:FireClient(player, ...)",
-        p: L(
-          "Fires a specific player with any arguments you want. Works on the client and the server (a client goes through the server).",
-          "Envoie les arguments de votre choix à un joueur précis. Fonctionne côté client et côté serveur (un client passe par le serveur)."
-        ),
-        params: [
-          P("player", "Player", "The player to fire.", "Le joueur à qui envoyer."),
-          P("...", "any", "Arguments to send.", "Arguments à envoyer."),
-        ],
-        code: `local Network = UsagiAPI.Network.new("NetworkName")
-Network:FireClient(somePlayer, "Blue") -- arg1 is "Blue"`,
-      },
-      {
-        id: "net-fireallclients",
-        nav: "FireAllClients",
-        h: L("Fire all players", "Envoyer à tous les joueurs"),
-        sig: "Network:FireAllClients(...)",
-        p: L(
-          "Fires all clients with any arguments you want. Works on the client and the server.",
-          "Envoie les arguments de votre choix à tous les clients. Fonctionne côté client et côté serveur."
-        ),
-        params: [P("...", "any", "Arguments to send.", "Arguments à envoyer.")],
-        code: `local Network = UsagiAPI.Network.new("NetworkName")
-Network:FireAllClients("hmm")`,
-      },
-      {
-        id: "net-fireotherclients",
-        nav: "FireOtherClients",
-        h: L("Fire every player except one", "Envoyer à tous sauf un joueur"),
-        sig: "Network:FireOtherClients(...)",
-        p: L(
-          "Fires every client except one. On the client, it fires everyone except you. On the server, the first argument is the player to skip.",
-          "Envoie à tous les clients sauf un. Côté client, cela envoie à tout le monde sauf vous. Côté serveur, le premier argument est le joueur à ignorer."
-        ),
-        params: [P("...", "any", "Arguments to send (on the server, the first one is the player to skip).", "Arguments à envoyer (côté serveur, le premier est le joueur à ignorer).")],
-        code: `Network:FireOtherClients("hi everyone else") -- client
-Network:FireOtherClients(playerToSkip, "hi") -- server`,
-      },
-      {
-        id: "net-assign",
-        nav: "Assign",
-        h: L("Listen to the network", "Écouter le réseau"),
-        sig: "Network:Assign(func)",
-        p: L(
-          "Assigns a function to the network: it runs on <code>OnServerEvent</code> on the server (the first argument is the player) and on <code>OnClientEvent</code> on the client.",
-          "Assigne une fonction au réseau : elle s'exécute sur <code>OnServerEvent</code> côté serveur (le premier argument est le joueur) et sur <code>OnClientEvent</code> côté client."
-        ),
-        params: [P("func", "(...any) -> ()", "The function to run when the network is fired.", "La fonction à exécuter quand le réseau est déclenché.")],
-        returns: R("RBXScriptConnection", "The connection.", "La connexion."),
-        code: `local Network = UsagiAPI.Network.new("NetworkName")
-local connection = Network:Assign(function(TypeVFX)
-	if TypeVFX == "Emission" then
-		--
-	end
-end)`,
-      },
-      {
-        id: "net-relay",
-        nav: "AllowClientRelay",
-        h: L("Allow client relay", "Autoriser le relais client"),
-        sig: "UsagiAPI.Network.AllowClientRelay = false",
-        p: L(
-          "On the server, set this to false to stop clients from using <code>FireClient</code>, <code>FireAllClients</code> and <code>FireOtherClients</code>. It's true by default.",
-          "Côté serveur, mettez ceci à false pour empêcher les clients d'utiliser <code>FireClient</code>, <code>FireAllClients</code> et <code>FireOtherClients</code>. C'est vrai par défaut."
-        ),
-        note: L(
-          "Any client can use those functions, so only leave this on if your listeners check what they receive.",
-          "N'importe quel client peut utiliser ces fonctions, ne laissez donc ceci activé que si vos listeners vérifient ce qu'ils reçoivent."
-        ),
-        code: `UsagiAPI.Network.AllowClientRelay = false -- server`,
       },
     ],
   },

@@ -34,6 +34,7 @@ const TEXT = {
     Learn3Title: "3. How to use.",
     Learn3Txt: "Now that you've required the API, you can use it in your project.",
     Learn3Txt2: "You can learn how to make Hitboxes, and do other things below.",
+    TopicNetwork: "Network",
     TopicOthers: "Others",
     DocBackBtn: "← Back",
     DocDownloadBtn: "Download now",
@@ -61,6 +62,7 @@ const TEXT = {
     Learn3Title: "3. Utiliser l'API",
     Learn3Txt: "Maintenant que vous avez requis l'API, vous pouvez l'utiliser dans votre projet.",
     Learn3Txt2: "Vous pouvez apprendre à créer des Hitboxes et faire d'autres choses ci-dessous.",
+    TopicNetwork: "Réseau",
     TopicOthers: "Autres",
     DocBackBtn: "← Retour",
     DocDownloadBtn: "Télécharger maintenant",
@@ -116,6 +118,20 @@ function el(tag, className, text) {
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+// Syntax colors for a code block.
+// Uses Luau if the Luau plugin loaded, otherwise Lua (built into highlight.js),
+// so the colors never silently disappear when "luau" isn't available.
+function highlightCode(code) {
+  if (!window.hljs) return;
+  const lang = hljs.getLanguage("luau") ? "luau" : "lua";
+  code.classList.add("language-" + lang);
+  try {
+    hljs.highlightElement(code);
+  } catch (err) {
+    console.warn("Could not highlight code block:", err);
+  }
 }
 
 // Fills the shared doc page with the content of DOCS[key] in the current language
@@ -194,14 +210,10 @@ function renderDoc(key) {
 
     if (s.code) {
       const pre = el("pre");
-      const code = el("code", "language-luau", s.code);
+      const code = el("code", "", s.code);
       pre.append(code);
       section.append(pre);
-      try {
-        if (window.hljs) hljs.highlightElement(code); // syntax colors, like the other code blocks
-      } catch (err) {
-        console.warn("Could not highlight code block:", err);
-      }
+      highlightCode(code); // syntax colors, like the code on the Learn page
     }
 
     body.append(section);
@@ -270,7 +282,8 @@ const langMenu = document.getElementById("langMenu");
 function updateLanguage() {
   const t = TEXT[currLang];
   for (const id in t) {
-    document.getElementById(id).innerHTML = t[id];
+    const node = document.getElementById(id);
+    if (node) node.innerHTML = t[id]; // skip ids that aren't in the HTML instead of crashing
   }
   document.documentElement.lang = currLang;
 
@@ -344,8 +357,7 @@ document.querySelectorAll("[data-page]").forEach((btn) => {
   btn.addEventListener("click", () => {
     playSFX("clickSFX");
     toggleAddonsMenu(false);
-    setpage(btn.dataset.page);
-    hljs.highlightAll();
+    setpage(btn.dataset.page); // doc pages color their own code blocks in renderDoc
   });
 });
 

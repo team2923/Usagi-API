@@ -1,0 +1,113 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Chiikawa World</title>
+        
+        <link rel="icon" type="image/x-icon" href="Assets/Visuals/Icons/Chiikawa.png">
+        
+        <link rel="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
+    </head>
+
+    <body class="BodyMP">
+        <!--Top bar-->
+        <header class="topnav" id="topBar">
+            <a class="HomeButton" onclick="playSFX('clickSFX'); setpage('home');">
+                <img src="Assets/Visuals/Icons/home.png" alt="Home" width="35" height="32">
+            </a>
+            <a href="https://chiikawamarket.jp/" class="MerchesButton" onclick="playSFX('clickSFX')">
+                <img src="Assets/Visuals/Icons/Store.png" alt="Merches" width="35" height="32">
+            </a>
+            <a href="https://chiikawa.fandom.com/wiki/Chiikawa_Wiki" class="FandomButton" onclick="playSFX('clickSFX')">
+                <img src="Assets/Visuals/Icons/Fandom.webp" alt="Fandom" width="35" height="32">
+            </a>
+            <a href="https://www.chiikawaofficial.com/" class="OfficialButton" onclick="playSFX('clickSFX')">
+                <img src="Assets/Visuals/Icons/Chiikawa.png" alt="Official Chiikawa Page" width="35" height="32">
+            </a>
+            <button class="LanguageButton" onclick="playSFX('clickSFX'); ChangeLanguage()">
+                <img src="Assets/Visuals/Icons/Globe.png" alt="Language" width="35" height="35">
+            </button>
+            <a class="UserButton" onclick="playSFX('clickSFX'); setpage('user')">
+                <img src="Assets/Visuals/Icons/Person.png" alt="User" width="35" height="35">
+            </a>
+        </header>
+
+        <!-- Main content -->
+        <main id = "HomePage"> <!-- Home Page-->
+            <img class="ChiikawaPNG" src="Assets/Visuals/Icons/Chiikawa.png" alt="Chiikawa">
+            <h1 class="CText">
+                Chiikawa World
+            </h1>
+            <section class="Cover-section">
+                <img class="ChiikawaCoverPNG" src="Assets/Visuals/Images/Cover.jpg" alt="Chiikawa Cover">
+                <div class="CoverDesc">
+                    <h2>
+                        Chiikawa
+                    </h2>
+                    <p class="ChiikawaDescParagraph" id="ChiikawaDescParagraph">
+                       Chiikawa (short for Nanka Chiisai Yatsu, or "Something Small and Cute") follows a tiny, gentle creature navigating a surprisingly dark and realistic world created by Nagano. Despite its cute appearance, Chiikawa must earn a living alongside best friends Hachiware and Usagi by weeding lawns, fighting dangerous monsters with sasumata spears, and studying for qualification exams—all while surviving a mysterious realm where delicious food randomly sprouts from the ground and terrifying chimeras lurk around every corner.
+                    </p>
+                    <br>
+                    <p>
+                        Content Rating : PG-Rated
+                    </p>
+                </div>
+            </section>
+            <section class="UserRating">
+                <img class="RatingPNG" src="Assets/Visuals/Icons/Star.png" alt="Star PNG">
+                <p>
+                    IMDb Rating : 8.2/10 
+                </p>
+            </section>
+            <section class="UserRating">
+                <img class="RatingPNG" src="Assets/Visuals/Icons/Star.png" alt="Star PNG">
+                <p>
+                    myanimelist Rating : 8.62/10 
+                </p>
+            </section>
+        </main>
+        <main id = "UserPage">
+            <div id="UserCard">
+                
+            </div>
+        </main>
+
+
+        <!-- Bottom bar-->
+        <footer class="bottom-bar hidden" id="bottomBar">
+                <div class = "SiteDesc">
+                    <h3 id = "StatusTitle">
+                        Status
+                    </h3>
+                    <p id = "Statustxt">
+                        Site's still working in progress
+                        <br>
+                        Last updated,<br>9/25/2026 1:50PM
+                    </p>
+                </div>
+                <div class = "SiteContacts">
+                    <h3 id = "ContactsTitle">
+                        Contacts
+                    </h3>
+                    <p>
+                        support@ChiikawaWorld.com 
+                    </p>
+                </div>
+                <div class = "Languages">
+                    <h3 id = "AvLanTitle">
+                        Available languages
+                    </h3>
+                    <p id ="AvLangTxt">
+                        English
+                        <br>
+                        French
+                    </p>
+                </div>
+        </footer>
+
+        <!--audio(s)-->
+        <audio id="clickSFX" src="Assets/Sounds/Click.mp3" preload="auto"></audio>
+    </body>
+</html>

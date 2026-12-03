@@ -34,6 +34,9 @@ const TEXT = {
     Learn3Title: "3. How to use.",
     Learn3Txt: "Now that you've required the API, you can use it in your project.",
     Learn3Txt2: "You can learn how to make Hitboxes, and do other things below.",
+    TopicOthers: "Others",
+    DocBackBtn: "← Back",
+    DocDownloadBtn: "Download now",
   },
   fr: {
     StatusTitle: "Statut",
@@ -58,8 +61,18 @@ const TEXT = {
     Learn3Title: "3. Utiliser l'API",
     Learn3Txt: "Maintenant que vous avez requis l'API, vous pouvez l'utiliser dans votre projet.",
     Learn3Txt2: "Vous pouvez apprendre à créer des Hitboxes et faire d'autres choses ci-dessous.",
+    TopicOthers: "Autres",
+    DocBackBtn: "← Retour",
+    DocDownloadBtn: "Télécharger maintenant",
   },
 };
+
+// ---------- Documentation pages ----------
+// The content of every doc page lives in docs.js (DOCS). This file only displays it.
+
+// All doc pages share the same <main>, so they all point at it
+const DocPageEl = document.getElementById("DocPage");
+for (const key in DOCS) Pages[key] = DocPageEl;
 
 // ---------- Pages ----------
 function setpage(p) {
@@ -67,7 +80,7 @@ function setpage(p) {
     console.warn("Failed to switch page; p is NOT a string! Please make sure you typed it right.");
     return;
   }
-  if (!Pages[p]) {
+  if (!Object.hasOwn(Pages, p) || !Pages[p]) {
     console.warn("Failed to switch page; there is no page called '" + p + "'.");
     return;
   }
@@ -75,10 +88,164 @@ function setpage(p) {
   currPage = p;
   window.location.hash = "#" + p + "/" + currLang;
 
-  for (const [key, el] of Object.entries(Pages)) {
-    if (el) el.classList.toggle("hidden", key !== p);
-  }
+  // Several doc pages share one element, so compare elements instead of page names
+  const target = Pages[p];
+  new Set(Object.values(Pages)).forEach((el) => {
+    if (el) el.classList.toggle("hidden", el !== target);
+  });
+
+  if (Object.hasOwn(DOCS, p)) renderDoc(p);
   window.scrollTo(0, 0); // start each page at the top
+}
+
+// Small texts used inside doc pages
+const DOC_UI = {
+  en: { params: "Parameters", name: "Name", type: "Type", desc: "Description", returns: "Returns", functions: "Functions" },
+  fr: { params: "Paramètres", name: "Nom", type: "Type", desc: "Description", returns: "Retourne", functions: "Fonctions" },
+};
+
+// Picks the right language from { en, fr } (plain strings are used as they are)
+function tr(value) {
+  if (value && typeof value == "object") return value[currLang] ?? value.en ?? "";
+  return value ?? "";
+}
+
+// Tiny helper: makes an element with an optional class and plain text
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// Fills the shared doc page with the content of DOCS[key] in the current language
+function renderDoc(key) {
+  const doc = DOCS[key];
+  const ui = DOC_UI[currLang];
+
+  document.getElementById("DocTitle").textContent = tr(doc.title);
+  document.getElementById("DocIntro").innerHTML = tr(doc.intro);
+
+  // Addons get a Download button at the very start of the page
+  const dlBtn = document.getElementById("DocDownloadBtn");
+  if (doc.download) {
+    dlBtn.href = doc.download;
+    dlBtn.classList.remove("hidden");
+  } else {
+    dlBtn.classList.add("hidden");
+  }
+
+  const body = document.getElementById("DocBody");
+  const side = document.getElementById("DocSide");
+  body.innerHTML = "";
+  side.innerHTML = "";
+  let hasNav = false;
+
+  for (const s of doc.sections) {
+    const section = el("section", "doc-section");
+    if (s.id) section.id = "doc-" + s.id;
+    section.append(el("h2", "", tr(s.h)));
+
+    // How the function is called
+    if (s.sig) {
+      const sig = el("div", "doc-sig");
+      sig.append(el("code", "", s.sig));
+      section.append(sig);
+    }
+
+    if (s.p) {
+      const p = el("p");
+      p.innerHTML = tr(s.p);
+      section.append(p);
+    }
+
+    if (s.note) {
+      const note = el("div", "doc-note");
+      note.innerHTML = tr(s.note);
+      section.append(note);
+    }
+
+    // Parameters table
+    if (s.params && s.params.length) {
+      section.append(el("p", "doc-label", ui.params));
+      const wrap = el("div", "doc-table-wrap");
+      const table = el("table", "doc-params");
+      const head = el("tr");
+      for (const label of [ui.name, ui.type, ui.desc]) head.append(el("th", "", label));
+      table.append(head);
+      for (const prm of s.params) {
+        const row = el("tr");
+        const nameCell = el("td");
+        nameCell.append(el("code", "", prm.name));
+        const typeCell = el("td");
+        typeCell.append(el("code", "", prm.type));
+        row.append(nameCell, typeCell, el("td", "", tr(prm.d)));
+        table.append(row);
+      }
+      wrap.append(table);
+      section.append(wrap);
+    }
+
+    if (s.returns) {
+      const ret = el("div", "doc-returns");
+      ret.append(el("strong", "", ui.returns + " "), el("code", "", s.returns.type), el("span", "", " - " + tr(s.returns.d)));
+      section.append(ret);
+    }
+
+    if (s.code) {
+      const pre = el("pre");
+      const code = el("code", "language-luau", s.code);
+      pre.append(code);
+      section.append(pre);
+      try {
+        if (window.hljs) hljs.highlightElement(code); // syntax colors, like the other code blocks
+      } catch (err) {
+        console.warn("Could not highlight code block:", err);
+      }
+    }
+
+    body.append(section);
+
+    // Left-side button that scrolls to this function
+    if (s.id) {
+      if (s.group) side.append(el("p", "doc-side-group", tr(s.group)));
+      const btn = el("button", "doc-side-btn", tr(s.nav ?? s.h));
+      btn.type = "button";
+      btn.dataset.target = "doc-" + s.id;
+      side.append(btn);
+      hasNav = true;
+    }
+  }
+
+  // Pages without functions yet (like the addons for now) don't show the left-side list
+  side.classList.toggle("hidden", !hasNav);
+  if (hasNav) side.prepend(el("p", "doc-side-title", ui.functions));
+
+  updateDocSpy();
+}
+
+// Left-side buttons: scroll to the function
+document.getElementById("DocSide").addEventListener("click", (e) => {
+  const btn = e.target.closest(".doc-side-btn");
+  if (!btn) return;
+  playSFX("clickSFX");
+  const target = document.getElementById(btn.dataset.target);
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// Highlights the left-side button of the function you're currently reading
+function updateDocSpy() {
+  if (!Object.hasOwn(DOCS, currPage)) return;
+  const sections = document.querySelectorAll("#DocBody .doc-section[id]");
+  if (sections.length === 0) return;
+
+  let current = sections[0];
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= 150) current = section;
+  }
+  document.querySelectorAll("#DocSide .doc-side-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.target === current.id);
+  });
 }
 
 // ---------- Sound ----------
@@ -111,6 +278,9 @@ function updateLanguage() {
   langMenu.querySelectorAll("[data-lang]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === currLang);
   });
+
+  // If a doc page is open, redraw it in the new language
+  if (Object.hasOwn(DOCS, currPage)) renderDoc(currPage);
 }
 
 function setLanguage(lang) {
@@ -127,8 +297,25 @@ function toggleLangMenu(force) {
   langBtn.setAttribute("aria-expanded", String(open));
 }
 
+// ---------- Addons dropdown (top nav, center) ----------
+const addonsBtn = document.getElementById("addonsBtn");
+const addonsMenu = document.getElementById("addonsMenu");
+
+function toggleAddonsMenu(force) {
+  const open = typeof force === "boolean" ? force : addonsMenu.classList.contains("hidden");
+  addonsMenu.classList.toggle("hidden", !open);
+  addonsBtn.setAttribute("aria-expanded", String(open));
+}
+
+addonsBtn.addEventListener("click", () => {
+  playSFX("clickSFX");
+  toggleLangMenu(false); // only one menu open at a time
+  toggleAddonsMenu(); // click once to open, click again to close
+});
+
 langBtn.addEventListener("click", () => {
   playSFX("clickSFX");
+  toggleAddonsMenu(false);
   toggleLangMenu(); // click once to open, click again to close
 });
 
@@ -143,9 +330,34 @@ langMenu.addEventListener("click", (e) => {
 // Clicking anywhere else, or pressing Escape, also closes the menu
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".lang-wrap")) toggleLangMenu(false);
+  if (!e.target.closest(".addons-wrap")) toggleAddonsMenu(false);
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") toggleLangMenu(false);
+  if (e.key === "Escape") {
+    toggleLangMenu(false);
+    toggleAddonsMenu(false);
+  }
+});
+
+// ---------- Any button with data-page (Learn topics + Addons menu) opens that page ----------
+document.querySelectorAll("[data-page]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    playSFX("clickSFX");
+    toggleAddonsMenu(false);
+    setpage(btn.dataset.page);
+    hljs.highlightAll();
+  });
+});
+
+// Doc page: Back button + the addon Download button
+document.getElementById("DocBackBtn").addEventListener("click", () => {
+  playSFX("clickSFX");
+  const doc = Object.hasOwn(DOCS, currPage) ? DOCS[currPage] : null;
+  setpage((doc && doc.back) || "learn");
+});
+
+document.getElementById("DocDownloadBtn").addEventListener("click", () => {
+  playSFX("clickSFX");
 });
 
 // ---------- Home button ----------
@@ -174,6 +386,11 @@ document.getElementById("DownloadFileBtn").addEventListener("click", () => {
   });
 });
 
+// ---------- Discord button (it's a normal link, we just add the click sound) ----------
+document.getElementById("NavDiscordBtn").addEventListener("click", () => {
+  playSFX("clickSFX");
+});
+
 // ---------- Show / hide the bars while scrolling ----------
 const bottomBar = document.getElementById("bottomBar");
 const topBar = document.getElementById("topBar");
@@ -189,7 +406,13 @@ window.addEventListener("scroll", () => {
   // Top bar shows when scrolling up, hides when scrolling down
   const scrollingDown = currScroll - prevScroll > 0;
   topBar.classList.toggle("hidden", scrollingDown);
-  if (scrollingDown) toggleLangMenu(false); // don't leave the menu floating without its bar
+  if (scrollingDown) {
+    // don't leave a menu floating without its bar
+    toggleLangMenu(false);
+    toggleAddonsMenu(false);
+  }
+
+  updateDocSpy(); // keeps the left-side function list in sync on doc pages
 
   prevScroll = currScroll;
 });
@@ -197,7 +420,7 @@ window.addEventListener("scroll", () => {
 // ---------- Start up (restores page/language from the URL, e.g. #home/fr) ----------
 const [hashPage, hashLang] = window.location.hash.slice(1).split("/");
 if (hashLang && Object.hasOwn(TEXT, hashLang)) currLang = hashLang;
-if (hashPage && Pages[hashPage]) currPage = hashPage;
+if (hashPage && Object.hasOwn(Pages, hashPage) && Pages[hashPage]) currPage = hashPage;
 
 updateLanguage();
 setpage(currPage);

@@ -9,6 +9,7 @@
 
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.12.0/styles/atom-one-dark.min.css" />
+        <script src="docs.js" defer></script> <!-- the documentation content (must stay before script.js) -->
         <script src="script.js" defer></script>
     </head>
 
@@ -28,20 +29,46 @@
                 </button>
             </div>
 
-            <!-- Language button + dropdown (right) -->
-            <div class="lang-wrap">
-                <button class="LanguageButton" id="langBtn" type="button"
-                        aria-label="Language" aria-haspopup="true" aria-expanded="false">
-                    <img src="Assets/Visuals/Icons/Globe.png" alt="" width="35" height="35">
-                </button>
-                <ul class="lang-menu hidden" id="langMenu" role="menu">
-                    <li role="none">
-                        <button type="button" role="menuitem" data-lang="en">English</button>
-                    </li>
-                    <li role="none">
-                        <button type="button" role="menuitem" data-lang="fr">Français</button>
-                    </li>
-                </ul>
+            <!-- Center: Addons dropdown (add more addons here AND in DOCS in script.js) -->
+            <div class="nav-center">
+                <div class="addons-wrap">
+                    <button class="NavAddonsBtn" id="addonsBtn" type="button"
+                            aria-haspopup="true" aria-expanded="false">
+                        Addons
+                    </button>
+                    <ul class="addons-menu hidden" id="addonsMenu" role="menu">
+                        <li role="none">
+                            <button type="button" role="menuitem" data-page="kurimanju">Kurimanju</button>
+                        </li>
+                        <li role="none">
+                            <button type="button" role="menuitem" data-page="shisa">Shisa</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right side: Discord, Language -->
+            <div class="nav-right">
+                <a class="DiscordButton" id="NavDiscordBtn" href="https://discord.gg/7q3CwjgGmm"
+                   target="_blank" rel="noopener noreferrer" aria-label="Discord server">
+                    <img src="Assets/Visuals/Icons/Discord.png" alt="Discord" width="35" height="35">
+                </a>
+
+                <!-- Language button + dropdown -->
+                <div class="lang-wrap">
+                    <button class="LanguageButton" id="langBtn" type="button"
+                            aria-label="Language" aria-haspopup="true" aria-expanded="false">
+                        <img src="Assets/Visuals/Icons/Globe.png" alt="" width="35" height="35">
+                    </button>
+                    <ul class="lang-menu hidden" id="langMenu" role="menu">
+                        <li role="none">
+                            <button type="button" role="menuitem" data-lang="en">English</button>
+                        </li>
+                        <li role="none">
+                            <button type="button" role="menuitem" data-lang="fr">Français</button>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </header>
 
@@ -69,7 +96,6 @@
                 How to use Usagi API, step by step.
             </p>
 
-            <!-- TODO: replace the example text/code below with your real API steps -->
             <div class="doc">
                 <section class="doc-section">
                     <h2 id="Learn1Title">1. Get started</h2>
@@ -89,8 +115,32 @@ local UsagiAPI = require(ReplicatedStorage:WaitForChild("UsagiAPI")).init()
                     <h2 id="Learn3Title">3. How to use.</h2>
                     <p id="Learn3Txt">Now that you've required the API, you can use it in your project.</p>
                     <p id="Learn3Txt2">You can learn how to make Hitboxes, and do other things below.</p>
+                    <div class="topic-grid">
+                        <button class="TopicBtn" type="button" data-page="hitbox">Hitbox</button>
+                        <button class="TopicBtn" type="button" data-page="cookies">Cookies</button>
+                        <button class="TopicBtn" type="button" data-page="tags">Tags</button>
+                        <button class="TopicBtn" type="button" data-page="signal">Signal</button>
+                        <button class="TopicBtn" type="button" data-page="instances">Instances</button>
+                        <button class="TopicBtn" type="button" data-page="others" id="TopicOthers">Others</button>
+                    </div>
                 </section>
             </div>
+        </main>
+
+        <main id="DocPage" class="hidden"> <!-- Documentation pages (Hitbox, Cookies, addons...), filled in by script.js from DOCS -->
+            <h1 class="CText" id="DocTitle"></h1>
+            <p class="page-desc" id="DocIntro"></p>
+            <a class="DownloadFileBtn hidden" id="DocDownloadBtn" href="#" download>
+                Download now
+            </a>
+            <div class="doc-layout">
+                <!-- Left-side list of functions (filled in by script.js, hidden when a page has none) -->
+                <nav class="doc-side hidden" id="DocSide" aria-label="Functions"></nav>
+                <div class="doc" id="DocBody"></div>
+            </div>
+            <button class="LearnHero" id="DocBackBtn" type="button">
+                ← Back
+            </button>
         </main>
 
         <main id="DownloadPage" class="hidden"> <!-- Download Page-->

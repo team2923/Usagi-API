@@ -13,7 +13,7 @@ const Pages = {
 const TEXT = {
   en: {
     StatusTitle: "Status",
-    Statustxt: "Site's still working in progress.<br>Last updated, <br> 9/25/2026 1:50PM",
+    Statustxt: "Site's still working in progress.<br>Template made by the author, then edited with Claude.",
     AvLanTitle: "Available languages",
     AvLangTxt: "English<br>French",
     ContactsTitle: "Contacts",
@@ -41,7 +41,7 @@ const TEXT = {
   },
   fr: {
     StatusTitle: "Statut",
-    Statustxt: "Le site est toujours en construction.<br>Dernière mise à jour, <br>9/25/2026 1:50PM",
+    Statustxt: "Le site est toujours en construction.<br>Modèle fait par l'auteur, puis édité avec Claude.",
     AvLanTitle: "Langues disponibles",
     AvLangTxt: "Français<br>Anglais",
     ContactsTitle: "Contacts",

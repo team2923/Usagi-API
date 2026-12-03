@@ -4,110 +4,147 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Chiikawa World</title>
-        
+
         <link rel="icon" type="image/x-icon" href="Assets/Visuals/Icons/Chiikawa.png">
-        
+
         <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.12.0/styles/atom-one-dark.min.css" />
         <script src="script.js" defer></script>
     </head>
 
     <body class="BodyMP">
         <!--Top bar-->
         <header class="topnav" id="topBar">
-            <a class="HomeButton" onclick="playSFX('clickSFX'); setpage('home');">
-                <img src="Assets/Visuals/Icons/home.png" alt="Home" width="35" height="32">
-            </a>
-            <a href="https://chiikawamarket.jp/" class="MerchesButton" onclick="playSFX('clickSFX')">
-                <img src="Assets/Visuals/Icons/Store.png" alt="Merches" width="35" height="32">
-            </a>
-            <a href="https://chiikawa.fandom.com/wiki/Chiikawa_Wiki" class="FandomButton" onclick="playSFX('clickSFX')">
-                <img src="Assets/Visuals/Icons/Fandom.webp" alt="Fandom" width="35" height="32">
-            </a>
-            <a href="https://www.chiikawaofficial.com/" class="OfficialButton" onclick="playSFX('clickSFX')">
-                <img src="Assets/Visuals/Icons/Chiikawa.png" alt="Official Chiikawa Page" width="35" height="32">
-            </a>
-            <button class="LanguageButton" onclick="playSFX('clickSFX'); ChangeLanguage()">
-                <img src="Assets/Visuals/Icons/Globe.png" alt="Language" width="35" height="35">
-            </button>
-            <a class="UserButton" onclick="playSFX('clickSFX'); setpage('user')">
-                <img src="Assets/Visuals/Icons/Person.png" alt="User" width="35" height="35">
-            </a>
+            <!-- Left side: Home, Download, Learn -->
+            <div class="nav-left">
+                <button class="HomeButton" id="homeBtn" type="button" aria-label="Home">
+                    <img src="Assets/Visuals/Icons/home.png" alt="" width="35" height="32">
+                </button>
+                <button class="NavDownloadBtn" id="NavDownloadBtn" type="button">
+                    Download
+                </button>
+                <button class="NavLearnBtn" id="NavLearnBtn" type="button">
+                    Learn
+                </button>
+            </div>
+
+            <!-- Language button + dropdown (right) -->
+            <div class="lang-wrap">
+                <button class="LanguageButton" id="langBtn" type="button"
+                        aria-label="Language" aria-haspopup="true" aria-expanded="false">
+                    <img src="Assets/Visuals/Icons/Globe.png" alt="" width="35" height="35">
+                </button>
+                <ul class="lang-menu hidden" id="langMenu" role="menu">
+                    <li role="none">
+                        <button type="button" role="menuitem" data-lang="en">English</button>
+                    </li>
+                    <li role="none">
+                        <button type="button" role="menuitem" data-lang="fr">Français</button>
+                    </li>
+                </ul>
+            </div>
         </header>
 
         <!-- Main content -->
-        <main id = "HomePage"> <!-- Home Page-->
-            <img class="ChiikawaPNG" src="Assets/Visuals/Icons/Chiikawa.png" alt="Chiikawa">
+        <main id="HomePage"> <!-- Home Page-->
+            <img class="UsagiAPI" src="Assets/Visuals/Icons/UsagiAPI.png" alt="Usagi API">
             <h1 class="CText">
-                Chiikawa World
+                Usagi API
             </h1>
-            <section class="Cover-section">
-                <img class="ChiikawaCoverPNG" src="Assets/Visuals/Images/Cover.jpg" alt="Chiikawa Cover">
-                <div class="CoverDesc">
-                    <h2>
-                        Chiikawa
-                    </h2>
-                    <p class="ChiikawaDescParagraph" id="ChiikawaDescParagraph">
-                       Chiikawa (short for Nanka Chiisai Yatsu, or "Something Small and Cute") follows a tiny, gentle creature navigating a surprisingly dark and realistic world created by Nagano. Despite its cute appearance, Chiikawa must earn a living alongside best friends Hachiware and Usagi by weeding lawns, fighting dangerous monsters with sasumata spears, and studying for qualification exams—all while surviving a mysterious realm where delicious food randomly sprouts from the ground and terrifying chimeras lurk around every corner.
-                    </p>
-                    <br>
-                    <p>
-                        Content Rating : PG-Rated
-                    </p>
-                </div>
-            </section>
-            <section class="UserRating">
-                <img class="RatingPNG" src="Assets/Visuals/Icons/Star.png" alt="Star PNG">
-                <p>
-                    IMDb Rating : 8.2/10 
-                </p>
-            </section>
-            <section class="UserRating">
-                <img class="RatingPNG" src="Assets/Visuals/Icons/Star.png" alt="Star PNG">
-                <p>
-                    myanimelist Rating : 8.62/10 
-                </p>
-            </section>
-        </main>
-        <main id = "UserPage">
-            <div id="UserCard">
-                
+            <div class="hero-actions">
+                <button class="DownloadHero" id="HeroDownloadBtn" type="button">
+                    Download here!
+                </button>
+                <button class="LearnHero" id="HeroLearnBtn" type="button">
+                    Learn here!
+                </button>
             </div>
         </main>
 
+        <main id="LearnPage" class="hidden"> <!-- Learn Page (how to use the API)-->
+            <h1 class="CText" id="LearnTitle">
+                Learn
+            </h1>
+            <p class="page-desc" id="LearnIntro">
+                How to use Usagi API, step by step.
+            </p>
+
+            <!-- TODO: replace the example text/code below with your real API steps -->
+            <div class="doc">
+                <section class="doc-section">
+                    <h2 id="Learn1Title">1. Get started</h2>
+                    <p id="Learn1Txt2">Usagi API is a Roblox ModuleScript, a Framework used to simplify the process of making things. You can do many things with it, such as creating Hitboxes, storing data, and more.</p>
+                    <p id="Learn1Txt">Download Usagi API from the Download page, then follow the steps below.</p>
+                </section>
+
+                <section class="doc-section">
+                    <h2 id="Learn2Title">2. Import and require the API.</h2>
+                    <p id="Learn2Txt">Import the Usagi API in your Roblox project's ReplicatedStorage and require it.</p>
+                    <pre><code>local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UsagiAPI = require(ReplicatedStorage:WaitForChild("UsagiAPI")).init()
+-- initialize the API</code></pre>
+                </section>
+
+                <section class="doc-section">
+                    <h2 id="Learn3Title">3. How to use.</h2>
+                    <p id="Learn3Txt">Now that you've required the API, you can use it in your project.</p>
+                    <p id="Learn3Txt2">You can learn how to make Hitboxes, and do other things below.</p>
+                </section>
+            </div>
+        </main>
+
+        <main id="DownloadPage" class="hidden"> <!-- Download Page-->
+            <h1 class="CText" id="DownloadTitle">
+                Download
+            </h1>
+            <p class="page-desc" id="DownloadDesc">
+                Get Usagi API using the button below.
+            </p>
+            <a class="DownloadFileBtn" id="DownloadFileBtn" href="Assets/Downloads/UsagiAPI.rbxm" download>
+                Download now
+            </a>
+        </main>
 
         <!-- Bottom bar-->
         <footer class="bottom-bar hidden" id="bottomBar">
-                <div class = "SiteDesc">
-                    <h3 id = "StatusTitle">
-                        Status
-                    </h3>
-                    <p id = "Statustxt">
-                        Site's still working in progress
-                        <br>
-                        Last updated,<br>9/25/2026 1:50PM
-                    </p>
-                </div>
-                <div class = "SiteContacts">
-                    <h3 id = "ContactsTitle">
-                        Contacts
-                    </h3>
-                    <p>
-                        support@ChiikawaWorld.com 
-                    </p>
-                </div>
-                <div class = "Languages">
-                    <h3 id = "AvLanTitle">
-                        Available languages
-                    </h3>
-                    <p id ="AvLangTxt">
-                        English
-                        <br>
-                        French
-                    </p>
-                </div>
+            <div class="SiteDesc">
+                <h3 id="StatusTitle">
+                    Status
+                </h3>
+                <p id="Statustxt">
+                    Site's still working in progress
+                    <br>
+                    Last updated,<br>9/25/2026 1:50PM
+                </p>
+            </div>
+            <div class="SiteContacts">
+                <h3 id="ContactsTitle">
+                    Contacts
+                </h3>
+                <p>
+                    usagigosling@gmail.com
+                </p>
+            </div>
+            <div class="Languages">
+                <h3 id="AvLanTitle">
+                    Available languages
+                </h3>
+                <p id="AvLangTxt">
+                    English
+                    <br>
+                    French
+                </p>
+            </div>
         </footer>
 
         <!--audio(s)-->
         <audio id="clickSFX" src="Assets/Sounds/Click.mp3" preload="auto"></audio>
+
+        <!-- Highlight.js Scripts -->
+        <script src="https://unpkg.com/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+        <script src="https://unpkg.com/highlightjs-luau/dist/highlightjs-luau.min.js"></script>
+        <script>
+           hljs.highlightAll();
+        </script>
     </body>
 </html>

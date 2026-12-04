@@ -327,6 +327,17 @@ main.hidden {
   margin-top: 0;
 }
 
+.HomeDesc { /* short description under the Download / Learn buttons */
+  max-width: 540px;
+  margin: 1.8rem 0 0;
+  padding: 0 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--muted);
+}
+
 .LearnHero { /* secondary button next to "Download here!" */
   padding: 14px 34px;
   font-size: 1.15rem;

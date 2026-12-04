@@ -327,10 +327,18 @@ main.hidden {
   margin-top: 0;
 }
 
-.HomeDesc { /* short description under the Download / Learn buttons */
-  max-width: 540px;
-  margin: 1.8rem 0 0;
-  padding: 0 16px;
+.HomeSection { /* card holding the short description under the Download / Learn buttons */
+  box-sizing: border-box;
+  width: min(600px, 92vw);
+  margin-top: 2rem;
+  padding: 22px 28px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.HomeDesc {
+  margin: 0;
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.65;
